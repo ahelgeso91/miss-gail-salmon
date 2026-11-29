@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="description" content="Wild Bristol Bay salmon caught by the crew of the F/V Miss Gail and offered directly in San Diego. Request a 10- or 20-pound share box.">
+    <meta name="description" content="Veteran-owned. Wild Bristol Bay salmon caught by the crew of the F/V Miss Gail and offered directly in San Diego. Request a 10- or 20-pound share box.">
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:title" content="Miss Gail Salmon Co. | Wild Bristol Bay Salmon">
-    <meta property="og:description" content="Wild Bristol Bay salmon caught by the crew of the F/V Miss Gail and offered directly in San Diego. Request a share box.">
+    <meta property="og:description" content="Veteran-owned. Wild Bristol Bay salmon caught by the crew of the F/V Miss Gail and offered directly in San Diego. Request a share box.">
     <meta property="og:image" content="https://missgailsalmon.com/images/miss-gail-salmon-catch.jpg">
     <meta property="og:url" content="https://missgailsalmon.com">
     <meta property="og:type" content="website">
@@ -123,6 +123,19 @@
             line-height: 1.1;
         }
 
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            color: var(--white);
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+        }
+
         .hero-tagline {
             font-size: clamp(1.1rem, 2.5vw, 1.5rem);
             color: rgba(255, 255, 255, 0.9);
@@ -206,13 +219,40 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 4rem;
-            align-items: center;
+            align-items: start;
+        }
+
+        .story-media {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
         }
 
         .story-text h3 {
             font-size: 1.8rem;
             color: var(--ocean);
             margin-bottom: 1.5rem;
+        }
+
+        .story-portrait {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .story-portrait img {
+            width: 200px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .story-portrait figcaption {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            line-height: 1.4;
+            color: var(--ocean);
         }
 
         .story-text p {
@@ -593,9 +633,20 @@
                 gap: 2rem;
             }
 
+            .story-media {
+                order: -1;
+            }
+
             .story-image {
                 height: 300px;
-                order: -1;
+            }
+
+            .story-portrait img {
+                width: 140px;
+            }
+
+            .story-portrait figcaption {
+                font-size: 1.05rem;
             }
 
             section {
@@ -695,8 +746,9 @@
 
     <section class="hero">
         <div class="hero-content">
+            <div class="hero-badge">Veteran-owned &middot; F/V Miss Gail</div>
             <h1>Wild Bristol Bay Salmon</h1>
-            <p class="hero-tagline">Caught in Bristol Bay. Shared in San Diego.</p>
+            <p class="hero-tagline">Caught in Bristol Bay. Shared in San Diego.<br>Veteran-owned, San Diego-raised, and sold direct by the guy who fished it.</p>
             <div class="hero-location">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
@@ -712,13 +764,22 @@
         <div class="container">
             <div class="story-grid">
                 <div class="story-text">
-                    <h3>A small boat, a short route home</h3>
-                    <p>Miss Gail is a Bristol Bay drift gillnetter. In 2026, our crew fished her waters and we're bringing part of that catch back to San Diego.</p>
-                    <p>We keep this simple: fish caught by our crew, handled on the boat, shipped south, and sold directly. No long chain of middlemen between the boat and your kitchen.</p>
-                    <p>Bristol Bay is a working fishery with strict limits and active in-season management. The fishery's future depends on the run, the rules, and people who follow both.</p>
+                    <h3>From the Army to Bristol Bay</h3>
+                    <p>I'm Anders, born and raised in San Diego. I spent years as an Army officer, then worked in government software, then did tech sales. What I found was that an office just isn&rsquo;t for me. I decided I'd rather work with my hands, out on the water. So I said screw it and went fishing.</p>
+                    <p>Miss Gail is a Bristol Bay drift gillnetter with 45 years of fishing history behind her. In 2026, our crew took on her ownership and fished through the sockeye season. It's tough, cold, dangerous work, and I love it.</p>
+                    <p>This fall I brought part of our catch home to San Diego. That's the whole business: fish we caught, handled on the boat we bought, shipped south, and sold directly. No long chain of middlemen between the boat and your kitchen. When you buy a box, you know who caught it and where your money goes.</p>
+                    <p>Bristol Bay is a managed fishery with strict limits and active in-season oversight. It only works if the people fishing it follow the rules and respect the run.</p>
+                    <p>Thanks for supporting a small, veteran-owned, San Diego-raised operation.</p>
+
                 </div>
-                <div class="story-image">
-                    <img src="images/season_2026_05.jpg" alt="Ders on the F/V Miss Gail in Bristol Bay">
+                <div class="story-media">
+                    <div class="story-image">
+                        <img src="images/season_2026_05.jpg" alt="Ders on the F/V Miss Gail in Bristol Bay">
+                    </div>
+                    <figure class="story-portrait">
+                        <img src="images/anders_army_uniform.jpg" alt="Anders in his U.S. Army uniform, years before becoming a commercial fisherman">
+                        <figcaption>Army Officer, once upon a time.</figcaption>
+                    </figure>
                 </div>
             </div>
         </div>
@@ -890,7 +951,7 @@
                 <img src="images/MissGailCircleLogo.png" alt="Miss Gail Salmon Co." style="max-height: 240px; width: auto; margin-bottom: 1rem;">
             </div>
             
-            <p class="footer-tagline">F/V Miss Gail • Bristol Bay, Alaska → San Diego, California</p>
+            <p class="footer-tagline">F/V Miss Gail &bull; Veteran-owned &bull; Bristol Bay, Alaska → San Diego, California</p>
             <p class="footer-email" style="margin-bottom: 1.5rem; opacity: 0.8;">
                 <a href="mailto:hello@missgailsalmon.com" style="color: var(--white); text-decoration: none;">hello@missgailsalmon.com</a></p>
             <p style="margin-bottom: 1.5rem; opacity: 0.6; font-size: 0.85rem;">
