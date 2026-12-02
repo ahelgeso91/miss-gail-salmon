@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wild Alaska Salmon for Neighbors | Miss Gail Salmon Co.</title>
+    <meta name="description" content="Wild Bristol Bay sockeye salmon caught by your neighbor aboard the F/V Miss Gail. Walk-up pickup right here on the block in San Diego.">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Wild Alaska Salmon for Neighbors | Miss Gail Salmon Co.">
+    <meta property="og:description" content="Caught by your neighbor aboard the F/V Miss Gail. Walk-up pickup right here on the block.">
+    <meta property="og:image" content="https://missgailsalmon.com/images/hero-fisherman-sockeye.jpg">
+    <meta property="og:url" content="https://missgailsalmon.com/neighbors">
+
+    <link rel="icon" type="image/png" href="../images/MissGailWhiteBackground.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #123a52;
+            --navy-dark: #0b2535;
+            --orange: #d35400;
+            --orange-hover: #b84300;
+            --green: #27ae60;
+            --cream: #faf7f0;
+            --white: #ffffff;
+            --charcoal: #24333e;
+            --muted: #566573;
+            --border: #dce3e7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--charcoal);
+            background-color: var(--cream);
+            line-height: 1.6;
+            padding-bottom: 4rem;
+        }
+
+        /* Header bar */
+        header {
+            background-color: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 0.75rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem;
+        }
+
+        /* Top Notice */
+        .notice-tag {
+            color: var(--orange);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.75rem;
+            line-height: 1.1;
+            color: var(--navy);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .subhead {
+            font-size: 1.25rem;
+            color: var(--navy);
+            text-align: center;
+            font-weight: 500;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Hero Photo */
+        .photo-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(18, 58, 82, 0.08);
+            margin-bottom: 1.75rem;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .photo-caption {
+            padding: 0.65rem 1rem;
+            background: var(--white);
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-style: italic;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Story Block */
+        .story-block {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 2px 8px rgba(18, 58, 82, 0.04);
+        }
+
+        .story-block h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.75rem;
+            color: var(--navy);
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .story-block p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+            color: var(--charcoal);
+        }
+
+        .story-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Walk-up Banner */
+        .walkup-banner {
+            background: #f4ece1;
+            border: 2px solid var(--orange);
+            border-radius: 8px;
+            padding: 1.15rem 1rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .walkup-banner h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.35rem;
+            color: var(--orange);
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .walkup-banner p {
+            color: var(--navy);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* Pricing Section */
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            color: var(--navy);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.25rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .box-card {
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+            position: relative;
+            box-shadow: 0 3px 10px rgba(18, 58, 82, 0.05);
+        }
+
+        .box-card.featured {
+            border-color: var(--navy);
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--green);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .box-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            color: var(--navy);
+            letter-spacing: 0.5px;
+        }
+
+        .box-price {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            color: var(--orange);
+            font-weight: 700;
+        }
+
+        .box-details {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background: var(--orange);
+            color: var(--white);
+            text-decoration: none;
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+            padding: 0.85rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.15s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background: var(--orange-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--navy);
+            border: 2px solid var(--navy);
+            margin-top: 0.5rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        /* Split Info */
+        .split-card {
+            background: #eef3f5;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-top: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .split-card h4 {
+            font-family: 'Oswald', sans-serif;
+            color: var(--navy);
+            font-size: 1.15rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .split-card p {
+            font-size: 0.95rem;
+            color: var(--charcoal);
+        }
+
+        /* Contact Section */
+        .contact-box {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .contact-box h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-box p {
+            margin-bottom: 0.75rem;
+            color: var(--charcoal);
+            font-size: 1rem;
+        }
+
+        .contact-links a {
+            color: var(--orange);
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0.25rem 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-links a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--muted);
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        Veteran-Owned • F/V Miss Gail • Bristol Bay, Alaska
+    </header>
+
+    <div class="container">
+
+        <div class="notice-tag">Neighborhood Notice • Local Catch</div>
+        <h1>Wild Alaska Salmon</h1>
+        <div class="subhead">Caught by your neighbor. Right here on the block.</div>
+
+        <div class="photo-card">
+            <img src="../images/hero-fisherman-sockeye.jpg" alt="Anders holding wild sockeye salmon aboard the F/V Miss Gail in Bristol Bay, Alaska">
+            <div class="photo-caption">Anders aboard our 32-foot drift gillnetter, the Miss Gail, in Bristol Bay.</div>
+        </div>
+
+        <div class="story-block">
+            <h2>Hey Neighbors,</h2>
+            <p>I live right here down the street. I spent years as an Army officer, worked in government software, and did tech sales. Eventually I woke up, quit all that nonsense, and went commercial fishing.</p>
+            <p>Every summer, our crew heads up to Bristol Bay, Alaska to fish wild sockeye salmon aboard the F/V Miss Gail, a 32-foot working driftnetter with 45 years of history.</p>
+            <p>This isn't farmed salmon dyed pink, and it isn't fish sitting around on melting grocery store ice for weeks. We catch these fish, bleed and ice them immediately, have them filleted right off the boat, and blast-freeze them within hours to lock in peak ocean quality.</p>
+            <p>I brought our personal crew share home to San Diego to sell direct: no corporate distributors, no grocery store markups, and zero middlemen.</p>
+        </div>
+
+        <div class="walkup-banner">
+            <h3>Walk-Up Pickup Right on the Block!</h3>
+            <p>No shipping fees. No waiting around. Pick up your share box right here in the neighborhood.</p>
+        </div>
+
+        <h2 class="section-title">Share Boxes &amp; Pricing</h2>
+        <div class="section-subtitle">Flash-frozen &amp; vacuum-sealed whole fillets. Ready for your freezer.</div>
+
+        <!-- 10 lb Box -->
+        <div class="box-card">
+            <div class="box-header">
+                <div class="box-name">10-lb Share Box</div>
+                <div class="box-price">$230</div>
+            </div>
+            <div class="box-details">
+                ~6 to 7 vacuum-sealed fillets ($23 / lb). Perfect for a couple or regular weekly salmon eaters.
+            </div>
+            <a href="https://buy.stripe.com/6oU8wR3JE4df2G38eJ7bW00" class="btn">Order 10-lb Box ($230)</a>
+        </div>
+
+        <!-- 20 lb Box -->
+        <div class="box-card featured">
+            <div class="box-header">
+                <div class="box-name">20-lb Share Box <span class="badge">Best Value</span></div>
+                <div class="box-price">$400</div>
+            </div>
+            <div class="box-details">
+                ~13 to 14 vacuum-sealed fillets ($20 / lb). Ideal for stocking your home freezer or splitting with another neighbor on the street.
+            </div>
+            <a href="https://buy.stripe.com/5kQdRbbc66lneoLamR7bW01" class="btn">Order 20-lb Box ($400)</a>
+        </div>
+
+        <!-- Split / Custom orders -->
+        <div class="split-card">
+            <h4>Splitting a Box or Need a Custom Order?</h4>
+            <p>You can split a 20-lb box with friends, or request smaller shares under 10 lbs ($25/lb). Fill out our quick neighborhood request form below and I will confirm pickup details with you directly.</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdwpImqztlZBCTLLlN8icz9kHSWhtBWdi5YTbiOCDRvq3fRYw/viewform?usp=sharing&ouid=110600937466541891782" class="btn btn-outline">Fill Out Neighborhood Request Form</a>
+        </div>
+
+        <!-- Contact Box -->
+        <div class="contact-box">
+            <h3>Have Questions or Want to Say Hi?</h3>
+            <p>Feel free to say hi when passing by on your dog walk, or reach out directly:</p>
+            <div class="contact-links">
+                <a href="tel:6198490622">Text or Call: (619) 849-0622</a>
+                <br>
+                <a href="mailto:hello@missgailsalmon.com">Email: hello@missgailsalmon.com</a>
+            </div>
+        </div>
+
+        <footer>
+            F/V MISS GAIL • VETERAN-OWNED • SAN DIEGO, CA
+        </footer>
+
+    </div>
+
+</body>
+</html>
