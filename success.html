@@ -105,13 +105,42 @@
             border-radius: 4px;
         }
     </style>
+<!-- Meta Pixel Code -->
+<script>
+if (window.location.hostname === 'missgailsalmon.com' || window.location.hostname === 'www.missgailsalmon.com') {
+
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3239376296258391');
+fbq('track', 'PageView');
+const leadParams = new URLSearchParams(window.location.search);
+if (leadParams.get('lead') === '1') {
+    const requestId = leadParams.get('rid') || 'lead-' + Date.now();
+    const sentKey = 'missGailMetaLead:' + requestId;
+    if (!sessionStorage.getItem(sentKey)) {
+        fbq('track', 'Lead', {}, { eventID: requestId });
+        sessionStorage.setItem(sentKey, '1');
+    }
+    sessionStorage.removeItem('missGailWebsiteSubmissionId');
+}
+
+}
+</script>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=3239376296258391&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
+<!-- End Meta Pixel Code -->
     <div class="success-container">
         <div class="success-icon">🎣</div>
-        <h1>Request received</h1>
+        <h1 id="successHeading">Request received</h1>
         <div class="divider"></div>
-        <p>Thanks. We have your request and will follow up to confirm your order and arrange pickup or delivery. Payment details will come after we confirm the order.</p>
+        <p id="successDetails">Thanks. We have your request and will follow up to confirm your order and arrange pickup or delivery. Payment details will come after we confirm the order.</p>
         <div class="payment-options">
             <h2>Already confirmed your box?</h2>
             <p>Pay securely with the link for your box. We’ll send a separate invoice when shipping or a custom total needs to be added.</p>
@@ -121,6 +150,14 @@
         <p style="font-size: 1rem; color: #777;">Questions? Email us at <a href="mailto:hello@missgailsalmon.com" style="color: var(--ocean);">hello@missgailsalmon.com</a></p>
         <a href="/" class="home-btn">Back to Website</a>
     </div>
+    <script>
+        if (new URLSearchParams(window.location.search).get('preview') === '1') {
+            document.getElementById('successHeading').textContent = 'Preview completed';
+            document.getElementById('successDetails').textContent = 'This was only a browser preview. No request was submitted, saved, or emailed.';
+            const paymentOptions = document.querySelector('.payment-options');
+            if (paymentOptions) paymentOptions.hidden = true;
+        }
+    </script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fde0c169d4b748a4b6b9fc37a8d2dd5e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
