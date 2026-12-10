@@ -75,7 +75,7 @@ if (window.location.hostname === 'missgailsalmon.com' || window.location.hostnam
         </div>
         <section class="form-card" aria-labelledby="form-title">
             <h2 id="form-title">Tell us what you are looking for</h2>
-            <form id="requestForm" method="post" action="https://script.google.com/macros/s/WEB_APP_DEPLOYMENT_ID_PLACEHOLDER/exec">
+            <form id="requestForm" method="post" action="https://script.google.com/macros/s/AKfycbwIRBFy8nyXj9AfEn4Ctj65S5aCAaBXSutPiLUTqDMrSCsIuSWQdsVDgmlsyPxLbOOy/exec">
                 <input type="hidden" name="submissionId" id="submissionId">
                 <input type="hidden" name="referralCode" id="referralCode">
                 <input type="hidden" name="utmSource" id="utmSource">
@@ -152,7 +152,7 @@ if (window.location.hostname === 'missgailsalmon.com' || window.location.hostnam
         </section>
         <div class="fallback" id="legacyFallback">
             <strong>Need to place a request now?</strong>
-            <p>Until the on-site form is connected, use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSdwpImqztlZBCTLLlN8icz9kHSWhtBWdi5YTbiOCDRvq3fRYw/viewform?usp=sharing&amp;ouid=110600937466541891782" target="_blank" rel="noopener">current Google Form</a>.</p>
+            <p>Prefer the previous form? You can still use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSdwpImqztlZBCTLLlN8icz9kHSWhtBWdi5YTbiOCDRvq3fRYw/viewform?usp=sharing&amp;ouid=110600937466541891782" target="_blank" rel="noopener">current Google Form</a>.</p>
         </div>
         <p class="hint">We use your information to respond to this request. See our <a href="/privacy.html">Privacy Policy</a>.</p>
     </main>
@@ -173,7 +173,7 @@ if (window.location.hostname === 'missgailsalmon.com' || window.location.hostnam
                 const input = document.getElementById(key.replace(/_([a-z])/g, (_, c) => c.toUpperCase()));
                 if (input) input.value = value.slice(0, 500);
             }
-            const endpointPlaceholder = 'WEB_APP_DEPLOYMENT_ID_PLACEHOLDER';
+            const endpointPlaceholder = 'endpoint-not-configured';
             const isProductionHost = ['missgailsalmon.com', 'www.missgailsalmon.com'].includes(window.location.hostname);
             const endpointConfigured = !form.action.includes(endpointPlaceholder);
             const legacyFallback = document.getElementById('legacyFallback');
