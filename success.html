@@ -120,11 +120,18 @@ fbq('init', '3239376296258391');
 fbq('track', 'PageView');
 const leadParams = new URLSearchParams(window.location.search);
 if (leadParams.get('lead') === '1') {
-    const requestId = leadParams.get('rid') || 'lead-' + Date.now();
-    const sentKey = 'missGailMetaLead:' + requestId;
-    if (!sessionStorage.getItem(sentKey)) {
-        fbq('track', 'Lead', {}, { eventID: requestId });
-        sessionStorage.setItem(sentKey, '1');
+    const requestId = leadParams.get('rid');
+    const utmSource = (sessionStorage.getItem('missGail_utm_source') || '').toLowerCase();
+    const utmMedium = (sessionStorage.getItem('missGail_utm_medium') || '').toLowerCase();
+    const cameFromMetaPaidAd = utmSource === 'meta' && utmMedium === 'paid_social';
+    // Count only verified, tagged Meta-paid form requests. Require a stable ID so
+    // refreshing the success URL cannot manufacture a new event ID each time.
+    if (requestId && cameFromMetaPaidAd) {
+        const sentKey = 'missGailMetaLead:' + requestId;
+        if (!sessionStorage.getItem(sentKey)) {
+            fbq('track', 'Lead', {}, { eventID: requestId });
+            sessionStorage.setItem(sentKey, '1');
+        }
     }
     sessionStorage.removeItem('missGailWebsiteSubmissionId');
 }

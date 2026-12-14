@@ -65,7 +65,7 @@ if (window.location.hostname === 'missgailsalmon.com' || window.location.hostnam
     <main>
         <p class="eyebrow">F/V Miss Gail · Bristol Bay, Alaska</p>
         <h1>Request your salmon share</h1>
-        <p class="intro">Wild Bristol Bay salmon, caught by our crew and offered directly to San Diego families. Submit a request and we will confirm availability, final total, and pickup or delivery details before payment.</p>
+        <p class="intro">Wild Bristol Bay salmon, caught by our crew and offered directly to you. Submit a request and we will confirm availability, shipping quote if necessary, final total, and delivery details before payment. Free local pickup or delivery in San Diego.</p>
         <div class="price-note">
             <strong>Current share pricing</strong><br>
             10 lb box: $23/lb · 20 lb box: $20/lb · Under 10 lb: $25/lb
@@ -145,15 +145,28 @@ if (window.location.hostname === 'missgailsalmon.com' || window.location.hostnam
                     <label for="questions">Questions or special requests</label>
                     <textarea name="questions" id="questions" maxlength="1500"></textarea>
                 </div>
+                <div class="field">
+                    <label for="heardAbout">How did you hear about us? (optional)</label>
+                    <select name="heardAbout" id="heardAbout">
+                        <option value="">Choose an option</option>
+                        <option value="Facebook or Instagram ad">Facebook or Instagram ad</option>
+                        <option value="Google search">Google search</option>
+                        <option value="Friend or family">Friend or family</option>
+                        <option value="Neighborhood flyer or sign">Neighborhood flyer or sign</option>
+                        <option value="Local event">Local event</option>
+                        <option value="Returning customer">Returning customer</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="field hidden" id="heardAboutOtherWrap">
+                    <label for="heardAboutOther">Tell us where (optional)</label>
+                    <input type="text" name="heardAboutOther" id="heardAboutOther" maxlength="120">
+                </div>
                 <p class="hint">Submitting this form is a request, not a payment. We will confirm availability and the final total with you.</p>
                 <button type="submit" id="submitButton" disabled>Send request</button>
                 <p class="status" id="draftStatus" aria-live="polite">Preview only. The Google Apps Script endpoint still needs to be deployed.</p>
             </form>
         </section>
-        <div class="fallback" id="legacyFallback">
-            <strong>Need to place a request now?</strong>
-            <p>Prefer the previous form? You can still use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSdwpImqztlZBCTLLlN8icz9kHSWhtBWdi5YTbiOCDRvq3fRYw/viewform?usp=sharing&amp;ouid=110600937466541891782" target="_blank" rel="noopener">current Google Form</a>.</p>
-        </div>
         <p class="hint">We use your information to respond to this request. See our <a href="/privacy.html">Privacy Policy</a>.</p>
     </main>
     <footer>© 2026 F/V Miss Gail LLC. All rights reserved.</footer>
@@ -169,9 +182,11 @@ if (window.location.hostname === 'missgailsalmon.com' || window.location.hostnam
             document.getElementById('referralCode').value = params.get('ref') || localStorage.getItem('missGailReferral') || '';
             const attribution = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
             for (const key of attribution) {
-                const value = params.get(key) || sessionStorage.getItem('missGail_' + key) || '';
+                const incoming = params.get(key);
+                const value = incoming ? incoming.slice(0, 500) : (sessionStorage.getItem('missGail_' + key) || '');
+                if (incoming) sessionStorage.setItem('missGail_' + key, value);
                 const input = document.getElementById(key.replace(/_([a-z])/g, (_, c) => c.toUpperCase()));
-                if (input) input.value = value.slice(0, 500);
+                if (input) input.value = value;
             }
             const endpointPlaceholder = 'endpoint-not-configured';
             const isProductionHost = ['missgailsalmon.com', 'www.missgailsalmon.com'].includes(window.location.hostname);
@@ -211,6 +226,14 @@ if (window.location.hostname === 'missgailsalmon.com' || window.location.hostnam
                 shippingAck.required = outside;
                 if (!outside) shippingAck.checked = false;
             }));
+            const heardAbout = document.getElementById('heardAbout');
+            const heardAboutOtherWrap = document.getElementById('heardAboutOtherWrap');
+            const heardAboutOther = document.getElementById('heardAboutOther');
+            heardAbout.addEventListener('change', () => {
+                const other = heardAbout.value === 'Other';
+                heardAboutOtherWrap.classList.toggle('hidden', !other);
+                if (!other) heardAboutOther.value = '';
+            });
         })();
     </script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fde0c169d4b748a4b6b9fc37a8d2dd5e"}'></script><!-- End Cloudflare Web Analytics -->
