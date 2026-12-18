@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Request Salmon | Miss Gail Salmon Co.</title>
-    <meta name="description" content="Request a wild Bristol Bay salmon share directly from the crew of the F/V Miss Gail.">
+    <title>Choose your salmon box | Miss Gail Salmon Co.</title>
+    <meta name="description" content="Choose local pickup or delivery, or flat-rate shipping for wild Bristol Bay salmon boxes.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root { --ocean:#1a5276; --salmon:#e67e22; --cream:#fdfbf7; --charcoal:#2c3e50; }
@@ -12,233 +12,109 @@
         body { margin:0; background:var(--cream); color:var(--charcoal); font-family:'Inter',sans-serif; line-height:1.6; }
         header { background:var(--ocean); color:#fff; padding:1rem max(1rem,calc((100vw - 860px)/2)); display:flex; justify-content:space-between; gap:1rem; align-items:center; }
         header a { color:#fff; text-decoration:none; font-weight:600; }
-        main { max-width:760px; margin:2.5rem auto; padding:0 1.25rem 3rem; }
+        main { max-width:820px; margin:2.5rem auto; padding:0 1.25rem 3rem; }
         .eyebrow { color:var(--salmon); text-transform:uppercase; letter-spacing:.12em; font-weight:700; font-size:.8rem; }
-        h1,h2 { font-family:'Playfair Display',serif; color:var(--ocean); line-height:1.2; }
+        h1,h2,h3 { font-family:'Playfair Display',serif; color:var(--ocean); line-height:1.2; }
         h1 { font-size:clamp(2rem,6vw,3.2rem); margin:.5rem 0 1rem; }
-        .intro { font-size:1.08rem; max-width:650px; }
-        .price-note,.draft-note,.fallback { background:#fff; border:1px solid #e4ddd2; border-radius:8px; padding:1rem 1.2rem; margin:1.25rem 0; }
-        .draft-note { border-left:5px solid var(--salmon); }
-        .form-card { background:#fff; border-radius:10px; padding:clamp(1.25rem,4vw,2rem); box-shadow:0 8px 28px #1a527615; }
-        .field { margin:0 0 1.15rem; }
-        label,legend { display:block; font-weight:600; margin-bottom:.4rem; }
-        input,select,textarea { width:100%; font:inherit; padding:.8rem .85rem; border:1px solid #aab5bc; border-radius:5px; background:#fff; color:var(--charcoal); }
-        textarea { min-height:110px; resize:vertical; }
-        fieldset { border:0; padding:0; margin:0 0 1.15rem; }
-        .options { display:flex; flex-wrap:wrap; gap:.8rem 1.25rem; }
-        .options label,.check-line { display:flex; align-items:flex-start; gap:.55rem; font-weight:400; }
-        .options input,.check-line input { width:auto; margin-top:.35rem; }
-        .hint { margin:.35rem 0 0; font-size:.9rem; color:#52616b; }
+        .intro { font-size:1.08rem; max-width:720px; }
+        .panel { background:#fff; border:1px solid #e4ddd2; border-radius:10px; padding:clamp(1.2rem,4vw,2rem); margin:1.25rem 0; box-shadow:0 8px 28px #1a527615; }
+        fieldset { border:0; padding:0; margin:0; }
+        legend,label { display:block; font-weight:600; margin-bottom:.65rem; }
+        .choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.8rem; }
+        .choice { display:flex; gap:.7rem; align-items:flex-start; border:1px solid #aab5bc; border-radius:7px; padding:1rem; cursor:pointer; background:#fff; }
+        .choice input,.check-line input { width:auto; margin-top:.35rem; }
+        .notice { background:#f4eee5; border-left:5px solid var(--salmon); padding:1rem 1.2rem; margin:1rem 0; }
+        .fine { font-size:.93rem; color:#52616b; }
+        .check-line { display:flex; gap:.6rem; align-items:flex-start; font-weight:500; margin:1rem 0; }
+        .products { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1rem; margin-top:1.2rem; }
+        .product { border:1px solid #e4ddd2; border-radius:8px; padding:1.1rem; background:#fff; }
+        .product h3 { margin:.1rem 0 .4rem; }
+        .price { font-size:1.5rem; color:var(--ocean); font-weight:700; }
+        .button { display:inline-block; text-align:center; background:var(--salmon); color:#fff; padding:.8rem 1rem; border-radius:5px; text-decoration:none; font-weight:700; width:100%; margin-top:.7rem; }
         .hidden { display:none; }
-        .honeypot { position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden; }
-        button { width:100%; border:0; border-radius:5px; padding:1rem; background:var(--salmon); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
-        button:disabled { background:#8b969d; cursor:not-allowed; }
-        .status { margin-top:.8rem; min-height:1.4em; font-size:.95rem; }
         a { color:var(--ocean); }
         footer { text-align:center; padding:1.5rem; font-size:.9rem; color:#61707a; }
         @media(max-width:560px) { header { flex-direction:column; align-items:flex-start; } main { margin-top:1.5rem; } }
     </style>
     <!-- Meta Pixel Code -->
-<script>
-if (window.location.hostname === 'missgailsalmon.com' || window.location.hostname === 'www.missgailsalmon.com') {
-
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
-    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
-    (window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '3239376296258391');
-    fbq('track', 'PageView');
-
-}
-</script>
+    <script>
+    if (['missgailsalmon.com','www.missgailsalmon.com'].includes(window.location.hostname)) {
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init','3239376296258391'); fbq('track','PageView');
+    }
+    </script>
 </head>
 <body>
-    <noscript><img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=3239376296258391&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
-    <header>
-        <a href="/">Miss Gail Salmon Co.</a>
-        <a href="/">Back to website</a>
-    </header>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=3239376296258391&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
+    <header><a href="/">Miss Gail Salmon Co.</a><a href="/">Back to website</a></header>
     <main>
         <p class="eyebrow">F/V Miss Gail · Bristol Bay, Alaska</p>
-        <h1>Request your salmon share</h1>
-        <p class="intro">Wild Bristol Bay salmon, caught by our crew and offered directly to you. Submit a request and we will confirm availability, shipping quote if necessary, final total, and delivery details before payment. Free local pickup or delivery in San Diego.</p>
-        <div class="price-note">
-            <strong>Current share pricing</strong><br>
-            10 lb box: $23/lb · 20 lb box: $20/lb · Under 10 lb: $25/lb
-        </div>
-        <div class="price-note">
-            <strong>Southwest shipping available</strong><br>
-            Next-day shipping is available throughout the Southwest. For a 20 lb box, shipping generally adds about $30-$40. This is an estimate; we will confirm the exact cost and delivery details before finalizing your request.
-        </div>
-        <div class="draft-note" id="draftNotice" role="status">
-            This is a local preview. The website form is not accepting submissions yet. Use the current Google Form below until the secure form endpoint is deployed.
-        </div>
-        <section class="form-card" aria-labelledby="form-title">
-            <h2 id="form-title">Tell us what you are looking for</h2>
-            <form id="requestForm" method="post" action="https://script.google.com/macros/s/AKfycbwIRBFy8nyXj9AfEn4Ctj65S5aCAaBXSutPiLUTqDMrSCsIuSWQdsVDgmlsyPxLbOOy/exec">
-                <input type="hidden" name="submissionId" id="submissionId">
-                <input type="hidden" name="referralCode" id="referralCode">
-                <input type="hidden" name="utmSource" id="utmSource">
-                <input type="hidden" name="utmMedium" id="utmMedium">
-                <input type="hidden" name="utmCampaign" id="utmCampaign">
-                <input type="hidden" name="utmContent" id="utmContent">
-                <input type="hidden" name="utmTerm" id="utmTerm">
-                <div class="honeypot" aria-hidden="true">
-                    <label for="website">Leave this field blank</label>
-                    <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+        <h1>Choose your salmon box</h1>
+        <p class="intro">Choose local pickup or hand delivery, or UPS shipping. Then choose a box and pay securely through Stripe. Hand-delivery and shipping addresses are collected at checkout. If your destination is beyond the listed area or you are unsure, check with us before you pay.</p>
+
+        <section class="panel" aria-labelledby="handoff-heading">
+            <fieldset>
+                <legend id="handoff-heading">How would you like to receive your box?</legend>
+                <div class="choices">
+                    <label class="choice"><input type="radio" name="handoff" value="local"><span><strong>San Diego local: pickup or hand delivery</strong><br><span class="fine">Local area is Oceanside to Alpine to the US-Mexico border. No shipping charge.</span></span></label>
+                    <label class="choice"><input type="radio" name="handoff" value="shipping"><span><strong>Outside the local area: ship by UPS Ground</strong><br><span class="fine">Flat $40 shipping per box. Check the shipping service area below.</span></span></label>
                 </div>
-                <div class="field">
-                    <label for="name">Name</label>
-                    <input type="text" name="name" id="name" autocomplete="name" maxlength="100" required>
-                </div>
-                <div class="field">
-                    <label for="email">Email</label>
-                    <input type="email" name="email" id="email" autocomplete="email" maxlength="254" required>
-                </div>
-                <div class="field">
-                    <label for="phone">Phone number</label>
-                    <input type="tel" name="phone" id="phone" autocomplete="tel" maxlength="40" required>
-                </div>
-                <fieldset>
-                    <legend>How should we contact you?</legend>
-                    <div class="options">
-                        <label><input type="radio" name="preferredContact" value="Email" required> Email</label>
-                        <label><input type="radio" name="preferredContact" value="Phone Call"> Phone call</label>
-                        <label><input type="radio" name="preferredContact" value="Text Message"> Text message</label>
-                    </div>
-                </fieldset>
-                <div class="field">
-                    <label for="boxInterest">Share size</label>
-                    <select name="boxInterest" id="boxInterest" required>
-                        <option value="">Choose a share size</option>
-                        <option value="10 lb Box">10 lb box</option>
-                        <option value="20 lb Box">20 lb box</option>
-                        <option value="Under 10 lb / custom">Under 10 lb, custom amount</option>
-                        <option value="Group order / other">Group order or other</option>
-                    </select>
-                </div>
-                <div class="field hidden" id="customAmountWrap">
-                    <label for="customAmount">Approximate amount in pounds</label>
-                    <input type="number" name="customAmount" id="customAmount" min="1" max="9.5" step="0.5" inputmode="decimal">
-                    <p class="hint">Under 10 lb requests are priced at $25/lb.</p>
-                </div>
-                <div class="field">
-                    <label for="city">City</label>
-                    <input type="text" name="city" id="city" autocomplete="address-level2" maxlength="100" required>
-                </div>
-                <div class="field">
-                    <label for="area">San Diego area or neighborhood, if applicable</label>
-                    <input type="text" name="area" id="area" maxlength="120" placeholder="For example, North Park or Encinitas">
-                </div>
-                <fieldset>
-                    <legend>Pickup or shipping</legend>
-                    <div class="options">
-                        <label><input type="radio" name="serviceArea" value="San Diego local" required> San Diego pickup or local delivery</label>
-                        <label><input type="radio" name="serviceArea" value="Outside San Diego"> Outside San Diego, please discuss shipping</label>
-                    </div>
-                </fieldset>
-                <div class="field hidden" id="shippingAckWrap">
-                    <label class="check-line"><input type="checkbox" name="shippingAcknowledgment" id="shippingAcknowledgment" value="yes">
-                        I understand shipping adds cost, which will be confirmed before the order is finalized.</label>
-                </div>
-                <div class="field">
-                    <label for="questions">Questions or special requests</label>
-                    <textarea name="questions" id="questions" maxlength="1500"></textarea>
-                </div>
-                <div class="field">
-                    <label for="heardAbout">How did you hear about us? (optional)</label>
-                    <select name="heardAbout" id="heardAbout">
-                        <option value="">Choose an option</option>
-                        <option value="Facebook or Instagram ad">Facebook or Instagram ad</option>
-                        <option value="Google search">Google search</option>
-                        <option value="Friend or family">Friend or family</option>
-                        <option value="Neighborhood flyer or sign">Neighborhood flyer or sign</option>
-                        <option value="Local event">Local event</option>
-                        <option value="Returning customer">Returning customer</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
-                <div class="field hidden" id="heardAboutOtherWrap">
-                    <label for="heardAboutOther">Tell us where (optional)</label>
-                    <input type="text" name="heardAboutOther" id="heardAboutOther" maxlength="120">
-                </div>
-                <p class="hint">Submitting this form is a request, not a payment. We will confirm availability and the final total with you.</p>
-                <button type="submit" id="submitButton" disabled>Send request</button>
-                <p class="status" id="draftStatus" aria-live="polite">Preview only. The Google Apps Script endpoint still needs to be deployed.</p>
-            </form>
+            </fieldset>
         </section>
-        <p class="hint">We use your information to respond to this request. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+
+        <section class="panel hidden" id="localPanel" aria-labelledby="local-heading">
+            <h2 id="local-heading">Local pickup and delivery</h2>
+            <p>Local delivery area: Oceanside to Alpine to the US-Mexico border. We will coordinate delivery with you after checkout, within two days. Pickup is also available by arrangement.</p>
+            <p class="fine">Outside the local area or unsure? <a href="mailto:hello@missgailsalmon.com?subject=Check%20local%20delivery%20area">Ask us before paying</a>.</p>
+            <fieldset>
+                <legend>How would you like to receive your local order?</legend>
+                <div class="choices">
+                    <label class="choice"><input type="radio" name="localHandoff" value="pickup"><span><strong>Pickup</strong><br><span class="fine">We will coordinate a time with you.</span></span></label>
+                    <label class="choice"><input type="radio" name="localHandoff" value="delivery"><span><strong>Hand delivery</strong><br><span class="fine">Enter your delivery address at checkout. We will coordinate directly with you.</span></span></label>
+                </div>
+            </fieldset>
+            <div class="products hidden" id="pickupProducts">
+                <article class="product"><h3>10 lb box</h3><div class="price">$230</div><a class="button" href="https://buy.stripe.com/5kQdRbbc66lneoLamR7bW01">Pay for local pickup, 10 lb</a></article>
+                <article class="product"><h3>20 lb box</h3><div class="price">$400</div><a class="button" href="https://buy.stripe.com/6oU8wR3JE4df2G38eJ7bW00">Pay for local pickup, 20 lb</a></article>
+            </div>
+            <div class="products hidden" id="deliveryProducts">
+                <article class="product"><h3>10 lb box</h3><div class="price">$230</div><a class="button" href="https://buy.stripe.com/8x2fZj0xs9xzgwT66B7bW05">Pay for local delivery, 10 lb</a></article>
+                <article class="product"><h3>20 lb box</h3><div class="price">$400</div><a class="button" href="https://buy.stripe.com/4gMcN77ZU7pr80ndz37bW06">Pay for local delivery, 20 lb</a></article>
+            </div>
+        </section>
+
+        <section class="panel hidden" id="shippingPanel" aria-labelledby="shipping-heading">
+            <h2 id="shipping-heading">Shipping by UPS Ground</h2>
+            <p><strong>Flat $40 shipping per box.</strong> Orders placed before 3 p.m. Pacific Monday through Wednesday are scheduled to ship that day. Orders after the cutoff, or placed Thursday through Sunday, go out on the next shipping day.</p>
+            <div class="notice"><strong>Current service area:</strong> major cities and towns throughout California as far north as Redding, plus Phoenix, Tucson, Flagstaff, Reno, Las Vegas, and surrounding areas. If your destination is beyond the named areas or you are unsure, <a href="mailto:hello@missgailsalmon.com?subject=Check%20shipping%20area&body=My%20delivery%20ZIP%20code%20is%3A%20">email us your ZIP code before checkout</a>.</div>
+            <p class="fine">Enter your full US shipping address at Stripe checkout. The service-area check is based on the coverage guidance above, not an automatic ZIP-code validator.</p>
+            <label class="check-line"><input type="checkbox" id="shippingConfirm"> My address is in the listed service area. If I am not sure, I will contact you before paying.</label>
+            <div class="products hidden" id="shippingProducts">
+                <article class="product"><h3>10 lb box, shipped</h3><div class="price">$270</div><p class="fine">Includes $40 flat shipping.</p><a class="button" href="https://buy.stripe.com/dRmdRb3JE9xzcgD9iN7bW03">Pay for shipped 10 lb box</a></article>
+                <article class="product"><h3>20 lb box, shipped</h3><div class="price">$440</div><p class="fine">Includes $40 flat shipping.</p><a class="button" href="https://buy.stripe.com/bJe4gB7ZUeRT3K752x7bW04">Pay for shipped 20 lb box</a></article>
+            </div>
+        </section>
+        <p class="fine">Questions? <a href="mailto:hello@missgailsalmon.com">Email hello@missgailsalmon.com</a>. Read our <a href="/privacy.html">Privacy Policy</a>.</p>
     </main>
     <footer>© 2026 F/V Miss Gail LLC. All rights reserved.</footer>
     <script>
-        (function () {
-            const form = document.getElementById('requestForm');
-            const params = new URLSearchParams(window.location.search);
-            const submissionKey = 'missGailWebsiteSubmissionId';
-            const newSubmissionId = () => (window.crypto && typeof window.crypto.randomUUID === 'function') ? window.crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
-            const submissionId = sessionStorage.getItem(submissionKey) || newSubmissionId();
-            sessionStorage.setItem(submissionKey, submissionId);
-            document.getElementById('submissionId').value = submissionId;
-            document.getElementById('referralCode').value = params.get('ref') || localStorage.getItem('missGailReferral') || '';
-            const attribution = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
-            for (const key of attribution) {
-                const incoming = params.get(key);
-                const value = incoming ? incoming.slice(0, 500) : (sessionStorage.getItem('missGail_' + key) || '');
-                if (incoming) sessionStorage.setItem('missGail_' + key, value);
-                const input = document.getElementById(key.replace(/_([a-z])/g, (_, c) => c.toUpperCase()));
-                if (input) input.value = value;
-            }
-            const endpointPlaceholder = 'endpoint-not-configured';
-            const isProductionHost = ['missgailsalmon.com', 'www.missgailsalmon.com'].includes(window.location.hostname);
-            const endpointConfigured = !form.action.includes(endpointPlaceholder);
-            const legacyFallback = document.getElementById('legacyFallback');
-            if (!isProductionHost) {
-                document.getElementById('submitButton').disabled = false;
-                document.getElementById('submitButton').textContent = 'Preview submission';
-                document.getElementById('draftNotice').textContent = 'Preview mode: this only simulates success. Nothing is saved, emailed, or sent to Meta.';
-                document.getElementById('draftStatus').textContent = 'This preview is safe to test.';
-                if (legacyFallback) legacyFallback.classList.add('hidden');
-                form.addEventListener('submit', event => {
-                    event.preventDefault();
-                    if (!form.reportValidity()) return;
-                    window.location.href = '/success.html?preview=1';
-                });
-            } else if (endpointConfigured) {
-                document.getElementById('submitButton').disabled = false;
-                document.getElementById('draftNotice').classList.add('hidden');
-                document.getElementById('draftStatus').textContent = '';
-                if (legacyFallback) legacyFallback.classList.remove('hidden');
-            }
-            const size = document.getElementById('boxInterest');
-            const custom = document.getElementById('customAmountWrap');
-            const customInput = document.getElementById('customAmount');
-            size.addEventListener('change', () => {
-                const showCustom = size.value === 'Under 10 lb / custom';
-                custom.classList.toggle('hidden', !showCustom);
-                customInput.required = showCustom;
-                if (!showCustom) customInput.value = '';
-            });
-            const shippingAckWrap = document.getElementById('shippingAckWrap');
-            const shippingAck = document.getElementById('shippingAcknowledgment');
-            document.querySelectorAll('input[name="serviceArea"]').forEach(input => input.addEventListener('change', () => {
-                const outside = document.querySelector('input[name="serviceArea"]:checked')?.value === 'Outside San Diego';
-                shippingAckWrap.classList.toggle('hidden', !outside);
-                shippingAck.required = outside;
-                if (!outside) shippingAck.checked = false;
-            }));
-            const heardAbout = document.getElementById('heardAbout');
-            const heardAboutOtherWrap = document.getElementById('heardAboutOtherWrap');
-            const heardAboutOther = document.getElementById('heardAboutOther');
-            heardAbout.addEventListener('change', () => {
-                const other = heardAbout.value === 'Other';
-                heardAboutOtherWrap.classList.toggle('hidden', !other);
-                if (!other) heardAboutOther.value = '';
-            });
-        })();
+        const handoffInputs = document.querySelectorAll('input[name="handoff"]');
+        const localPanel = document.getElementById('localPanel');
+        const shippingPanel = document.getElementById('shippingPanel');
+        const shippingConfirm = document.getElementById('shippingConfirm');
+        const pickupProducts = document.getElementById('pickupProducts');
+        const deliveryProducts = document.getElementById('deliveryProducts');
+        const shippingProducts = document.getElementById('shippingProducts');
+        const localHandoffInputs = document.querySelectorAll('input[name="localHandoff"]');
+        handoffInputs.forEach(input => input.addEventListener('change', () => {
+            localPanel.classList.toggle('hidden', input.value !== 'local' || !input.checked);
+            shippingPanel.classList.toggle('hidden', input.value !== 'shipping' || !input.checked);
+        }));
+        localHandoffInputs.forEach(input => input.addEventListener('change', () => {
+            pickupProducts.classList.toggle('hidden', input.value !== 'pickup' || !input.checked);
+            deliveryProducts.classList.toggle('hidden', input.value !== 'delivery' || !input.checked);
+        }));
+        shippingConfirm.addEventListener('change', () => shippingProducts.classList.toggle('hidden', !shippingConfirm.checked));
     </script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fde0c169d4b748a4b6b9fc37a8d2dd5e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
