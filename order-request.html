@@ -22,6 +22,10 @@
         legend,label { display:block; font-weight:600; margin-bottom:.65rem; }
         .choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.8rem; }
         .choice { display:flex; gap:.7rem; align-items:flex-start; border:1px solid #aab5bc; border-radius:7px; padding:1rem; cursor:pointer; background:#fff; }
+        .choice.selected { border-color:var(--ocean); box-shadow:0 0 0 2px #1a527633; }
+        .panel { scroll-margin-top:1rem; }
+        .change-method { border:0; background:none; color:var(--ocean); font:inherit; font-weight:600; text-decoration:underline; padding:0; margin:0 0 .8rem; cursor:pointer; }
+        .change-method:focus-visible { outline:3px solid var(--salmon); outline-offset:3px; }
         .choice input,.check-line input { width:auto; margin-top:.35rem; }
         .notice { background:#f4eee5; border-left:5px solid var(--salmon); padding:1rem 1.2rem; margin:1rem 0; }
         .fine { font-size:.93rem; color:#52616b; }
@@ -54,7 +58,7 @@
 
         <section class="panel" aria-labelledby="handoff-heading">
             <fieldset>
-                <legend id="handoff-heading">How would you like to receive your box?</legend>
+                <legend id="handoff-heading" tabindex="-1">How would you like to receive your box?</legend>
                 <div class="choices">
                     <label class="choice"><input type="radio" name="handoff" value="local"><span><strong>San Diego local: pickup or hand delivery</strong><br><span class="fine">Local area is Oceanside to Alpine to the US-Mexico border. No shipping charge. <strong>Order by Dec 23 for local holiday delivery.</strong></span></span></label>
                     <label class="choice"><input type="radio" name="handoff" value="shipping"><span><strong>Outside the local area: ship by UPS Ground</strong><br><span class="fine">Flat $40 shipping per box. Service area: major California cities and towns through Redding, plus Phoenix, Tucson, Flagstaff, Reno, Las Vegas, and surrounding areas. Select to review shipping details.</span></span></label>
@@ -63,7 +67,8 @@
         </section>
 
         <section class="panel hidden" id="localPanel" aria-labelledby="local-heading">
-            <h2 id="local-heading">Local pickup and delivery</h2>
+            <h2 id="local-heading" tabindex="-1">Local pickup and delivery</h2>
+            <button type="button" class="change-method" data-return-to-choices>← Change fulfillment method</button>
             <p>Local delivery area: Oceanside to Alpine to the US-Mexico border. We will coordinate delivery with you after checkout, within two days. Pickup is also available by arrangement.</p>
             <p class="fine">Outside the local area or unsure? <a href="mailto:hello@missgailsalmon.com?subject=Check%20local%20delivery%20area">Ask us before paying</a>.</p>
             <fieldset>
@@ -84,7 +89,8 @@
         </section>
 
         <section class="panel hidden" id="shippingPanel" aria-labelledby="shipping-heading">
-            <h2 id="shipping-heading">Shipping by UPS Ground</h2>
+            <h2 id="shipping-heading" tabindex="-1">Shipping by UPS Ground</h2>
+            <button type="button" class="change-method" data-return-to-choices>← Change fulfillment method</button>
             <p><strong>Flat $40 shipping per box.</strong> Orders placed before 3 p.m. Pacific Monday through Wednesday are scheduled to ship that day. Orders after the cutoff, or placed Thursday through Sunday, go out on the next shipping day.</p>
             <div class="notice"><strong>Current service area:</strong> major cities and towns throughout California as far north as Redding, plus Phoenix, Tucson, Flagstaff, Reno, Las Vegas, and surrounding areas. If your destination is beyond the named areas or you are unsure, <a href="mailto:hello@missgailsalmon.com?subject=Check%20shipping%20area&body=My%20delivery%20ZIP%20code%20is%3A%20">email us your ZIP code before checkout</a>.</div>
             <p class="fine">Enter your full US shipping address at Stripe checkout. The service-area check is based on the coverage guidance above, not an automatic ZIP-code validator.</p>
@@ -106,10 +112,23 @@
         const deliveryProducts = document.getElementById('deliveryProducts');
         const shippingProducts = document.getElementById('shippingProducts');
         const localHandoffInputs = document.querySelectorAll('input[name="localHandoff"]');
+        const handoffHeading = document.getElementById('handoff-heading');
+        function focusAndScroll(target, mobileOnly = false) {
+            target.focus({ preventScroll: true });
+            if (!mobileOnly || window.matchMedia('(max-width: 560px)').matches) {
+                requestAnimationFrame(() => target.scrollIntoView({
+                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                    block: 'start'
+                }));
+            }
+        }
         handoffInputs.forEach(input => input.addEventListener('change', () => {
             localPanel.classList.toggle('hidden', input.value !== 'local' || !input.checked);
             shippingPanel.classList.toggle('hidden', input.value !== 'shipping' || !input.checked);
+            handoffInputs.forEach(option => option.closest('.choice').classList.toggle('selected', option.checked));
+            if (input.checked) focusAndScroll(input.value === 'local' ? document.getElementById('local-heading') : document.getElementById('shipping-heading'), true);
         }));
+        document.querySelectorAll('[data-return-to-choices]').forEach(button => button.addEventListener('click', () => focusAndScroll(handoffHeading)));
         localHandoffInputs.forEach(input => input.addEventListener('change', () => {
             pickupProducts.classList.toggle('hidden', input.value !== 'pickup' || !input.checked);
             deliveryProducts.classList.toggle('hidden', input.value !== 'delivery' || !input.checked);
