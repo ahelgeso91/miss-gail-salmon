@@ -24,6 +24,13 @@
         .eyebrow { color:var(--salmon); text-transform:uppercase; letter-spacing:.12em; font-weight:700; font-size:.8rem; }
         h1,h2,h3 { font-family:'Playfair Display',serif; color:var(--ocean); line-height:1.2; }
         h1 { font-size:clamp(2rem,6vw,3.2rem); margin:.5rem 0 1rem; }
+        .trust-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; margin:.8rem 0 1.2rem; }
+        .trust-gallery figure { margin:0; min-width:0; }
+        .trust-gallery img { display:block; width:100%; aspect-ratio:1 / 1; max-height:190px; object-fit:cover; border-radius:8px; background:#eee; }
+        .trust-gallery figure:first-child img { object-position:center 54%; }
+        .trust-gallery figure:nth-child(2) img { object-position:center 37%; }
+        .trust-gallery figure:nth-child(3) img { object-position:center 52%; }
+        .trust-gallery figcaption { margin-top:.3rem; color:#52616b; font-size:.78rem; line-height:1.25; text-align:center; }
         .intro { font-size:1.08rem; max-width:720px; }
         .panel { background:#fff; border:1px solid #e4ddd2; border-radius:10px; padding:clamp(1.2rem,4vw,2rem); margin:1.25rem 0; box-shadow:0 8px 28px #1a527615; }
         fieldset { border:0; padding:0; margin:0; }
@@ -53,6 +60,11 @@
     <main>
         <p class="eyebrow">F/V Miss Gail · Bristol Bay, Alaska</p>
         <h1>Choose your salmon box</h1>
+        <section class="trust-gallery" aria-label="From our Bristol Bay boat to your table">
+            <figure><img src="/images/anders-on-the-boat.jpg" alt="Anders aboard the fishing boat with the Bristol Bay sockeye catch" loading="eager"><figcaption>From our Bristol Bay boat</figcaption></figure>
+            <figure><img src="/images/anders-holding-sockeye-fillet.jpg" alt="Anders holding a vacuum-sealed sockeye salmon fillet" loading="lazy"><figcaption>Wild sockeye fillet</figcaption></figure>
+            <figure><img src="/images/vacuum-sealed-sockeye-filets.jpg" alt="Vacuum-sealed sockeye salmon fillets ready for customers" loading="lazy"><figcaption>Vacuum-sealed for you</figcaption></figure>
+        </section>
         <p class="intro">Choose a 10 lb or 20 lb box for San Diego hand delivery, or select a shipped box below.</p>
 
         <section class="panel" aria-labelledby="local-heading">
