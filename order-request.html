@@ -12,7 +12,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Choose your salmon box | Miss Gail Salmon Co.</title>
-    <meta name="description" content="Choose local pickup or delivery, or flat-rate shipping for wild Bristol Bay salmon boxes.">
+    <meta name="description" content="Order wild Bristol Bay salmon for San Diego hand delivery or flat-rate UPS Ground shipping.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root { --ocean:#1a5276; --salmon:#e67e22; --cream:#fdfbf7; --charcoal:#2c3e50; }
@@ -24,26 +24,24 @@
         .eyebrow { color:var(--salmon); text-transform:uppercase; letter-spacing:.12em; font-weight:700; font-size:.8rem; }
         h1,h2,h3 { font-family:'Playfair Display',serif; color:var(--ocean); line-height:1.2; }
         h1 { font-size:clamp(2rem,6vw,3.2rem); margin:.5rem 0 1rem; }
+        .trust-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; margin:.8rem 0 1.2rem; }
+        .trust-gallery figure { margin:0; min-width:0; }
+        .trust-gallery img { display:block; width:100%; aspect-ratio:1 / 1; max-height:190px; object-fit:cover; border-radius:8px; background:#eee; }
+        .trust-gallery figure:first-child img { object-position:center 54%; }
+        .trust-gallery figure:nth-child(2) img { object-position:center 37%; }
+        .trust-gallery figure:nth-child(3) img { object-position:center 52%; }
+        .trust-gallery figcaption { margin-top:.3rem; color:#52616b; font-size:.78rem; line-height:1.25; text-align:center; }
         .intro { font-size:1.08rem; max-width:720px; }
         .panel { background:#fff; border:1px solid #e4ddd2; border-radius:10px; padding:clamp(1.2rem,4vw,2rem); margin:1.25rem 0; box-shadow:0 8px 28px #1a527615; }
         fieldset { border:0; padding:0; margin:0; }
         legend,label { display:block; font-weight:600; margin-bottom:.65rem; }
-        .choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.8rem; }
-        .choice { display:flex; gap:.7rem; align-items:flex-start; border:1px solid #aab5bc; border-radius:7px; padding:1rem; cursor:pointer; background:#fff; }
-        .choice.selected { border-color:var(--ocean); box-shadow:0 0 0 2px #1a527633; }
-        .panel { scroll-margin-top:1rem; }
-        .change-method { border:0; background:none; color:var(--ocean); font:inherit; font-weight:600; text-decoration:underline; padding:0; margin:0 0 .8rem; cursor:pointer; }
-        .change-method:focus-visible { outline:3px solid var(--salmon); outline-offset:3px; }
-        .choice input,.check-line input { width:auto; margin-top:.35rem; }
         .notice { background:#f4eee5; border-left:5px solid var(--salmon); padding:1rem 1.2rem; margin:1rem 0; }
         .fine { font-size:.93rem; color:#52616b; }
-        .check-line { display:flex; gap:.6rem; align-items:flex-start; font-weight:500; margin:1rem 0; }
         .products { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1rem; margin-top:1.2rem; }
         .product { border:1px solid #e4ddd2; border-radius:8px; padding:1.1rem; background:#fff; }
         .product h3 { margin:.1rem 0 .4rem; }
         .price { font-size:1.5rem; color:var(--ocean); font-weight:700; }
         .button { display:inline-block; text-align:center; background:var(--salmon); color:#fff; padding:.8rem 1rem; border-radius:5px; text-decoration:none; font-weight:700; width:100%; margin-top:.7rem; }
-        .hidden { display:none; }
         a { color:var(--ocean); }
         footer { text-align:center; padding:1.5rem; font-size:.9rem; color:#61707a; }
         @media(max-width:560px) { header { flex-direction:column; align-items:flex-start; } main { margin-top:1.5rem; } }
@@ -62,87 +60,37 @@
     <main>
         <p class="eyebrow">F/V Miss Gail · Bristol Bay, Alaska</p>
         <h1>Choose your salmon box</h1>
-        <p class="intro">Choose local pickup or hand delivery, or UPS shipping. Local box prices: 10 lb $230, 20 lb $400. Then choose a box and pay securely through Stripe. Hand-delivery and shipping addresses are collected at checkout. If your destination is beyond the listed area or you are unsure, check with us before you pay.</p>
-
-        <section class="panel" aria-labelledby="handoff-heading">
-            <fieldset>
-                <legend id="handoff-heading" tabindex="-1">How would you like to receive your box?</legend>
-                <div class="choices">
-                    <label class="choice"><input type="radio" name="handoff" value="local"><span><strong>San Diego local: pickup or hand delivery</strong><br><span class="fine">Local area is Oceanside to Alpine to the US-Mexico border. No shipping charge. <strong>Order by Dec 23 for local holiday delivery.</strong></span></span></label>
-                    <label class="choice"><input type="radio" name="handoff" value="shipping"><span><strong>Outside the local area: ship by UPS Ground</strong><br><span class="fine">Flat $40 shipping per box. Service area: major California cities and towns through Redding, plus Phoenix, Tucson, Flagstaff, Reno, Las Vegas, and surrounding areas. Select to review shipping details.</span></span></label>
-                </div>
-            </fieldset>
+        <section class="trust-gallery" aria-label="From our Bristol Bay boat to your table">
+            <figure><img src="/images/anders-on-the-boat.jpg" alt="Anders aboard the fishing boat with the Bristol Bay sockeye catch" loading="eager"><figcaption>From our Bristol Bay boat</figcaption></figure>
+            <figure><img src="/images/anders-holding-sockeye-fillet.jpg" alt="Anders holding a vacuum-sealed sockeye salmon fillet" loading="lazy"><figcaption>Wild sockeye fillet</figcaption></figure>
+            <figure><img src="/images/vacuum-sealed-sockeye-filets.jpg" alt="Vacuum-sealed sockeye salmon fillets ready for customers" loading="lazy"><figcaption>Vacuum-sealed for you</figcaption></figure>
         </section>
+        <p class="intro">Choose a 10 lb or 20 lb box for San Diego hand delivery, or select a shipped box below.</p>
 
-        <section class="panel hidden" id="localPanel" aria-labelledby="local-heading">
-            <h2 id="local-heading" tabindex="-1">Local pickup and delivery</h2>
-            <button type="button" class="change-method" data-return-to-choices>← Change fulfillment method</button>
-            <p>Local delivery area: Oceanside to Alpine to the US-Mexico border. Local deliveries take place Monday through Wednesday, depending on your region and when you order. After you order, Anders will contact you to confirm your delivery date. Pickup is also available by arrangement.</p>
-            <p class="fine">Outside the local area or unsure? <a href="mailto:hello@missgailsalmon.com?subject=Check%20local%20delivery%20area">Ask us before paying</a>.</p>
-            <fieldset>
-                <legend>How would you like to receive your local order?</legend>
-                <div class="choices">
-                    <label class="choice"><input type="radio" name="localHandoff" value="pickup"><span><strong>Pickup</strong><br><span class="fine">We will coordinate a time with you.</span></span></label>
-                    <label class="choice"><input type="radio" name="localHandoff" value="delivery"><span><strong>Hand delivery</strong><br><span class="fine">Enter your delivery address at checkout. We will coordinate directly with you.</span></span></label>
-                </div>
-            </fieldset>
-            <div class="products hidden" id="pickupProducts">
-                <article class="product"><h3>10 lb box</h3><div class="price">$230</div><a class="button" href="https://buy.stripe.com/5kQdRbbc66lneoLamR7bW01">Pay for local pickup, 10 lb</a></article>
-                <article class="product"><h3>20 lb box</h3><div class="price">$400</div><a class="button" href="https://buy.stripe.com/6oU8wR3JE4df2G38eJ7bW00">Pay for local pickup, 20 lb</a></article>
-            </div>
-            <div class="products hidden" id="deliveryProducts">
+        <section class="panel" aria-labelledby="local-heading">
+            <h2 id="local-heading">San Diego local hand delivery</h2>
+            <p>Local delivery area: Oceanside to Alpine to the US-Mexico border.</p>
+            <div class="products" id="localProducts">
                 <article class="product"><h3>10 lb box</h3><div class="price">$230</div><a class="button" href="https://buy.stripe.com/8x2fZj0xs9xzgwT66B7bW05">Pay for local delivery, 10 lb</a></article>
                 <article class="product"><h3>20 lb box</h3><div class="price">$400</div><a class="button" href="https://buy.stripe.com/4gMcN77ZU7pr80ndz37bW06">Pay for local delivery, 20 lb</a></article>
             </div>
+            <p class="fine"><strong>Secure checkout by Stripe. Apple Pay accepted. Local hand delivery within 2 days through Dec 23. We’ll text you within 1 day to schedule. Holiday gift note included in every box!</strong></p>
         </section>
 
-        <section class="panel hidden" id="shippingPanel" aria-labelledby="shipping-heading">
-            <h2 id="shipping-heading" tabindex="-1">Shipping by UPS Ground</h2>
-            <button type="button" class="change-method" data-return-to-choices>← Change fulfillment method</button>
+        <section class="panel" id="shippingPanel" aria-labelledby="shipping-heading">
+            <h2 id="shipping-heading">Shipping by UPS Ground</h2>
             <p><strong>Flat $40 shipping per box.</strong> Orders placed before 3 p.m. Pacific Monday through Wednesday are scheduled to ship that day. Orders after the cutoff, or placed Thursday through Sunday, go out on the next shipping day.</p>
-            <div class="notice"><strong>Current service area:</strong> major cities and towns throughout California as far north as Redding, plus Phoenix, Tucson, Flagstaff, Reno, Las Vegas, and surrounding areas. If your destination is beyond the named areas or you are unsure, <a href="mailto:hello@missgailsalmon.com?subject=Check%20shipping%20area&body=My%20delivery%20ZIP%20code%20is%3A%20">email us your ZIP code before checkout</a>.</div>
-            <p class="fine">Enter your full US shipping address at Stripe checkout. The service-area check is based on the coverage guidance above, not an automatic ZIP-code validator.</p>
-            <label class="check-line"><input type="checkbox" id="shippingConfirm"> My address is in the listed service area. If I am not sure, I will contact you before paying.</label>
-            <div class="products hidden" id="shippingProducts">
+            <div class="notice"><strong>Current service area:</strong> major cities and towns throughout California as far north as Redding, plus Phoenix, Tucson, Flagstaff, Reno, Las Vegas, and surrounding areas. If your destination is beyond the named areas or you are unsure, <a href="mailto:hello@missgailsalmon.com?subject=Check%20shipping%20area&amp;body=My%20delivery%20ZIP%20code%20is%3A%20">email us your ZIP code before checkout</a>.</div>
+            <div class="products" id="shippingProducts">
                 <article class="product"><h3>10 lb box, shipped</h3><div class="price">$270</div><p class="fine">Includes $40 flat shipping.</p><a class="button" href="https://buy.stripe.com/dRmdRb3JE9xzcgD9iN7bW03">Pay for shipped 10 lb box</a></article>
                 <article class="product"><h3>20 lb box, shipped</h3><div class="price">$440</div><p class="fine">Includes $40 flat shipping.</p><a class="button" href="https://buy.stripe.com/bJe4gB7ZUeRT3K752x7bW04">Pay for shipped 20 lb box</a></article>
             </div>
+            <p class="fine">Enter your full US shipping address at Stripe checkout. The service-area check is based on the coverage guidance above, not an automatic ZIP-code validator.</p>
         </section>
         <p class="fine">Questions? <a href="mailto:hello@missgailsalmon.com">Email hello@missgailsalmon.com</a>. Read our <a href="/privacy.html">Privacy Policy</a>.</p>
     </main>
     <footer>© 2026 F/V Miss Gail LLC. All rights reserved.</footer>
-    <script>
-        const handoffInputs = document.querySelectorAll('input[name="handoff"]');
-        const localPanel = document.getElementById('localPanel');
-        const shippingPanel = document.getElementById('shippingPanel');
-        const shippingConfirm = document.getElementById('shippingConfirm');
-        const pickupProducts = document.getElementById('pickupProducts');
-        const deliveryProducts = document.getElementById('deliveryProducts');
-        const shippingProducts = document.getElementById('shippingProducts');
-        const localHandoffInputs = document.querySelectorAll('input[name="localHandoff"]');
-        const handoffHeading = document.getElementById('handoff-heading');
-        function focusAndScroll(target, mobileOnly = false) {
-            target.focus({ preventScroll: true });
-            if (!mobileOnly || window.matchMedia('(max-width: 560px)').matches) {
-                requestAnimationFrame(() => target.scrollIntoView({
-                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-                    block: 'start'
-                }));
-            }
-        }
-        handoffInputs.forEach(input => input.addEventListener('change', () => {
-            localPanel.classList.toggle('hidden', input.value !== 'local' || !input.checked);
-            shippingPanel.classList.toggle('hidden', input.value !== 'shipping' || !input.checked);
-            handoffInputs.forEach(option => option.closest('.choice').classList.toggle('selected', option.checked));
-            if (input.checked) focusAndScroll(input.value === 'local' ? document.getElementById('local-heading') : document.getElementById('shipping-heading'), true);
-        }));
-        document.querySelectorAll('[data-return-to-choices]').forEach(button => button.addEventListener('click', () => focusAndScroll(handoffHeading)));
-        localHandoffInputs.forEach(input => input.addEventListener('change', () => {
-            pickupProducts.classList.toggle('hidden', input.value !== 'pickup' || !input.checked);
-            deliveryProducts.classList.toggle('hidden', input.value !== 'delivery' || !input.checked);
-        }));
-        shippingConfirm.addEventListener('change', () => shippingProducts.classList.toggle('hidden', !shippingConfirm.checked));
-    </script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fde0c169d4b748a4b6b9fc37a8d2dd5e"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/js/stripe-attribution.js" defer></script>
 </body>
 </html>
