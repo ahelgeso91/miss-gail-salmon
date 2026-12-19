@@ -50,7 +50,7 @@ src="https://www.facebook.com/tr?id=3239376296258391&amp;ev=PageView&amp;noscrip
 
     <h2>Service providers and website measurement</h2>
     <p>Stripe processes checkout and payment information. Stripe, Google, Zoho, and other service providers may process information as needed to provide their services. We use these providers to manage payments, orders, customer communication, and website operations.</p>
-    <p>On missgailsalmon.com, Meta Pixel measures visits and completed request submissions for advertising. The Pixel may send browser and event information to Meta. The completed-request event is sent only after the form request has been saved. Cloudflare Web Analytics measures website traffic. These services have their own privacy practices and may use information as described in their policies.</p>
+    <p>On missgailsalmon.com, Meta Pixel measures visits and completed request submissions for advertising. The Pixel may send browser and event information to Meta. The completed-request event is sent only after the form request has been saved. Google Analytics 4 measures visits and clicks that start Stripe checkout. When a visitor clicks a Stripe checkout link, we pass a basic source label, such as paid social or direct, to Stripe so we can compare checkout activity by source. These source labels do not identify individual visitors. Cloudflare Web Analytics also measures website traffic. These services have their own privacy practices and may use information as described in their policies.</p>
     <p>We do not sell your name or contact details. We do not use order information to send promotional messages unless you separately ask to receive them.</p>
 
     <h2>Your choices</h2>
@@ -58,5 +58,6 @@ src="https://www.facebook.com/tr?id=3239376296258391&amp;ev=PageView&amp;noscrip
     
     <p><a href="/">← Back to home</a></p>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fde0c169d4b748a4b6b9fc37a8d2dd5e"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/js/stripe-attribution.js" defer></script>
 </body>
 </html>
