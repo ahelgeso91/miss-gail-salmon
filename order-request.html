@@ -41,6 +41,11 @@
         .product { border:1px solid #e4ddd2; border-radius:8px; padding:1.1rem; background:#fff; }
         .product h3 { margin:.1rem 0 .4rem; }
         .price { font-size:1.5rem; color:var(--ocean); font-weight:700; }
+        .button-secondary { display:inline-block; text-align:center; background:#fff; color:var(--ocean); border:2px solid var(--ocean); padding:.65rem 1rem; border-radius:5px; text-decoration:none; font-weight:700; width:100%; margin-top:.55rem; }
+        .review-quote { background:#172e3e; color:#fff; border-radius:10px; padding:1rem 1.2rem; margin:1rem 0; }
+        .review-quote .stars { color:#f2c49b; letter-spacing:.15em; }
+        .review-quote p { margin:.4rem 0; font-size:1.02rem; }
+        .review-quote cite { color:#f2c49b; font-style:normal; font-size:.88rem; }
         .button { display:inline-block; text-align:center; background:var(--salmon); color:#fff; padding:.8rem 1rem; border-radius:5px; text-decoration:none; font-weight:700; width:100%; margin-top:.7rem; }
         a { color:var(--ocean); }
         footer { text-align:center; padding:1.5rem; font-size:.9rem; color:#61707a; }
@@ -61,9 +66,9 @@
         <p class="eyebrow">F/V Miss Gail · Bristol Bay, Alaska</p>
         <h1>Choose your salmon box</h1>
         <section class="trust-gallery" aria-label="From our Bristol Bay boat to your table">
-            <figure><img src="/images/anders-on-the-boat.jpg" alt="Anders aboard the fishing boat with the Bristol Bay sockeye catch" loading="eager"><figcaption>From our Bristol Bay boat</figcaption></figure>
-            <figure><img src="/images/anders-holding-sockeye-fillet.jpg" alt="Anders holding a vacuum-sealed sockeye salmon fillet" loading="lazy"><figcaption>Wild sockeye fillet</figcaption></figure>
-            <figure><img src="/images/vacuum-sealed-sockeye-filets.jpg" alt="Vacuum-sealed sockeye salmon fillets ready for customers" loading="lazy"><figcaption>Vacuum-sealed for you</figcaption></figure>
+            <figure><img src="/images/anders-on-the-boat.jpg" alt="Anders aboard the fishing boat with the Bristol Bay sockeye catch" loading="eager"></figure>
+            <figure><img src="/images/anders-holding-sockeye-fillet.jpg" alt="Anders holding a vacuum-sealed sockeye salmon fillet" loading="lazy"></figure>
+            <figure><img src="/images/vacuum-sealed-sockeye-filets.jpg" alt="Vacuum-sealed sockeye salmon fillets ready for customers" loading="lazy"></figure>
         </section>
         <p class="intro">Choose a 10 lb or 20 lb box for San Diego hand delivery, or select a shipped box below.</p>
 
@@ -71,11 +76,14 @@
             <h2 id="local-heading">San Diego local hand delivery</h2>
             <p>Local delivery area: Oceanside to Alpine to the US-Mexico border.</p>
             <div class="products" id="localProducts">
-                <article class="product"><h3>10 lb box</h3><div class="price">$230</div><a class="button" href="https://buy.stripe.com/8x2fZj0xs9xzgwT66B7bW05">Pay for local delivery, 10 lb</a></article>
-                <article class="product"><h3>20 lb box</h3><div class="price">$400</div><a class="button" href="https://buy.stripe.com/4gMcN77ZU7pr80ndz37bW06">Pay for local delivery, 20 lb</a></article>
+                <article class="product"><h3>10 lb box</h3><div class="price">$230</div><a class="button" href="https://buy.stripe.com/8x2fZj0xs9xzgwT66B7bW05">Pay for local delivery, 10 lb</a><a class="button-secondary" href="https://buy.stripe.com/14AbJ37ZU2571BZ0Mh7bW07">Reserve with $50 deposit</a></article>
+                <article class="product"><h3>20 lb box</h3><div class="price">$400</div><a class="button" href="https://buy.stripe.com/4gMcN77ZU7pr80ndz37bW06">Pay for local delivery, 20 lb</a><a class="button-secondary" href="https://buy.stripe.com/dRm9AVgwq39b1BZ1Ql7bW08">Reserve with $50 deposit</a></article>
             </div>
-            <p class="fine"><strong>Secure checkout by Stripe. Apple Pay accepted. Local hand delivery within 2 days through Dec 23. We’ll text you within 1 day to schedule. Holiday gift note included in every box!</strong></p>
+            <p class="fine">Not ready to pay in full? Reserve with a $50 deposit. Balance due on delivery ($180 for 10 lb, $350 for 20 lb). Deposit refundable until delivery is scheduled.</p>
+            <p class="fine"><strong>Secure checkout by Stripe. Apple Pay accepted. Local hand delivery within 2 days. We’ll text you within 1 day to schedule.</strong></p>
         </section>
+
+        <blockquote class="review-quote"><span class="stars">★★★★★</span><p>&ldquo;Seafood is my love language&hellip; looks better than anything you&rsquo;ll find at the grocery store. I&rsquo;m glad I ordered the 20 lb box.&rdquo;</p><cite>&mdash; Cam R., Google review</cite></blockquote>
 
         <section class="panel" id="shippingPanel" aria-labelledby="shipping-heading">
             <h2 id="shipping-heading">Shipping by UPS Ground</h2>
