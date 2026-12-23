@@ -49,6 +49,12 @@
         .button { display:inline-block; text-align:center; background:var(--salmon); color:#fff; padding:.8rem 1rem; border-radius:5px; text-decoration:none; font-weight:700; width:100%; margin-top:.7rem; }
         a { color:var(--ocean); }
         footer { text-align:center; padding:1.5rem; font-size:.9rem; color:#61707a; }
+        .alt-options { margin:1.25rem 0; }
+        .alt-options h2 { font-size:1.35rem; margin:.2rem 0 .8rem; }
+        .alt-cards { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+        .alt-card { border:1px solid #e4ddd2; border-radius:8px; padding:1rem; background:transparent; }
+        .alt-card h3 { margin:.1rem 0 .4rem; font-size:1.05rem; }
+        .alt-card p { margin:.2rem 0 .4rem; font-size:.95rem; color:#52616b; }
         @media(max-width:560px) {
             header { padding:.7rem 1rem; }
             main { margin:.9rem auto 0; padding:0 1rem 2.5rem; }
@@ -64,6 +70,7 @@
             .button { padding:.7rem .4rem; font-size:.92rem; }
             .button-secondary { padding:.55rem .4rem; font-size:.88rem; }
             .trust-gallery { margin:1rem 0; }
+            .alt-cards { grid-template-columns:1fr; gap:.6rem; }
         }
     </style>
     <!-- Meta Pixel Code -->
@@ -97,6 +104,14 @@
             <figure><img src="/images/anders-on-the-boat.jpg" alt="Anders aboard the fishing boat with the Bristol Bay sockeye catch" loading="eager"></figure>
             <figure><img src="/images/anders-holding-sockeye-fillet.jpg" alt="Anders holding a vacuum-sealed sockeye salmon fillet" loading="lazy"></figure>
             <figure><img src="/images/vacuum-sealed-sockeye-filets.jpg" alt="Vacuum-sealed sockeye salmon fillets ready for customers" loading="lazy"></figure>
+        </section>
+
+        <section class="alt-options" aria-labelledby="alt-options-heading">
+            <h2 id="alt-options-heading">Not ready for a full box?</h2>
+            <div class="alt-cards">
+                <article class="alt-card"><h3>Try two fillets</h3><p>$75, about 3 lb. Order a box within 30 days and get $15 off, so you paid the bulk rate on the trial too.</p><!-- TODO trial Stripe link --><a class="button-secondary" href="#">Order the trial</a></article>
+                <article class="alt-card"><h3>Split a box</h3><p>10 lb share $200 or 5 lb share $100, bulk rate, pickup only. Sign up and we match you.</p><!-- TODO split signup form --><a class="button-secondary" href="#">Join the split list</a></article>
+            </div>
         </section>
 
         <blockquote class="review-quote"><span class="stars">★★★★★</span><p>&ldquo;Seafood is my love language&hellip; looks better than anything you&rsquo;ll find at the grocery store. I&rsquo;m glad I ordered the 20 lb box.&rdquo;</p><cite>&mdash; Cam R., Google review</cite></blockquote>
