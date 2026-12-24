@@ -160,6 +160,23 @@
             color: var(--white);
         }
 
+        .catch-bar {
+            max-width: 620px;
+            height: 8px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.25);
+            overflow: hidden;
+            margin: -1.25rem 0 2rem;
+        }
+
+        .catch-bar span {
+            display: block;
+            height: 100%;
+            width: 31%;
+            border-radius: 99px;
+            background: var(--salmon);
+        }
+
         .cta-button {
             display: inline-block;
             background: var(--salmon);
@@ -757,7 +774,9 @@ src="https://www.facebook.com/tr?id=3239376296258391&amp;ev=PageView&amp;noscrip
                 </svg>
                 Bristol Bay, Alaska → San Diego, California
             </div>
-            <p class="hero-release"><strong>Limited release: 1,300 lb in San Diego.</strong><br>Secure your box while this catch is available. Free local pickup or delivery, with shipping also available.</p>
+            <!-- Catch tracker: claimed pounds only, keep in sync with order page. 390 of 1,250 lb = 31%. -->
+            <p class="hero-release"><strong>About 390 lb already claimed</strong> of the 1,250 lb we brought home from Bristol Bay.<br>One boat, one season. Secure your box while this catch is available. Free local delivery, with shipping also available.</p>
+            <div class="catch-bar" aria-label="Season catch progress"><span></span></div>
             <a href="/order-request.html" class="cta-button sales-form-link">Order now</a>
         </div>
     </section>
