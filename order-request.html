@@ -49,6 +49,17 @@
         .button { display:inline-block; text-align:center; background:var(--salmon); color:#fff; padding:.8rem 1rem; border-radius:5px; text-decoration:none; font-weight:700; width:100%; margin-top:.7rem; }
         a { color:var(--ocean); }
         footer { text-align:center; padding:1.5rem; font-size:.9rem; color:#61707a; }
+        .catch-tracker { margin:.9rem 0 0; max-width:720px; }
+        .catch-tracker p { margin:0 0 .45rem; font-size:.95rem; color:#52616b; }
+        .catch-tracker strong { color:var(--ocean); }
+        .catch-bar { height:8px; border-radius:99px; background:#e9e1d3; overflow:hidden; }
+        .catch-bar span { display:block; height:100%; width:30%; border-radius:99px; background:var(--salmon); }
+        .alt-options { margin:1.25rem 0; }
+        .alt-options h2 { font-size:1.35rem; margin:.2rem 0 .8rem; }
+        .alt-cards { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+        .alt-card { border:1px solid #e4ddd2; border-radius:8px; padding:1rem; background:transparent; }
+        .alt-card h3 { margin:.1rem 0 .4rem; font-size:1.05rem; }
+        .alt-card p { margin:.2rem 0 .4rem; font-size:.95rem; color:#52616b; }
         @media(max-width:560px) {
             header { padding:.7rem 1rem; }
             main { margin:.9rem auto 0; padding:0 1rem 2.5rem; }
@@ -64,7 +75,17 @@
             .button { padding:.7rem .4rem; font-size:.92rem; }
             .button-secondary { padding:.55rem .4rem; font-size:.88rem; }
             .trust-gallery { margin:1rem 0; }
+            .alt-cards { grid-template-columns:1fr; gap:.6rem; }
         }
+
+        /* Exit-intent trial popup, added Dec 25, 2026 */
+        .exit-popup { position:fixed; inset:0; background:rgba(23,46,62,.55); display:none; align-items:center; justify-content:center; padding:1rem; z-index:50; }
+        .exit-popup.is-open { display:flex; }
+        .exit-popup-card { background:#fff; border-radius:12px; max-width:420px; width:100%; padding:1.6rem 1.4rem 1.4rem; position:relative; box-shadow:0 18px 50px rgba(0,0,0,.25); }
+        .exit-popup-card h2 { margin:.1rem 0 .5rem; font-size:1.5rem; }
+        .exit-popup-card p { margin:.3rem 0 .9rem; color:#52616b; }
+        .exit-popup-close { position:absolute; top:.5rem; right:.7rem; background:none; border:0; font-size:1.5rem; line-height:1; color:#61707a; cursor:pointer; padding:.3rem; }
+        .exit-popup-dismiss { display:block; width:100%; text-align:center; background:none; border:0; color:#61707a; font-size:.9rem; margin-top:.7rem; cursor:pointer; text-decoration:underline; }
     </style>
     <!-- Meta Pixel Code -->
     <script>
@@ -81,6 +102,7 @@
         <p class="eyebrow">F/V Miss Gail · Bristol Bay, Alaska</p>
         <h1>Choose your salmon box</h1>
         <p class="intro">Choose a 10 lb or 20 lb box for San Diego hand delivery, or select a shipped box below.</p>
+        <!-- Catch tracker bar parked Dec 25, 2026 by Anders until under 500 lb remaining. -->
 
         <section class="panel" aria-labelledby="local-heading">
             <h2 id="local-heading">San Diego local hand delivery</h2>
@@ -99,11 +121,18 @@
             <figure><img src="/images/vacuum-sealed-sockeye-filets.jpg" alt="Vacuum-sealed sockeye salmon fillets ready for customers" loading="lazy"></figure>
         </section>
 
+        <section class="alt-options" aria-labelledby="alt-options-heading">
+            <h2 id="alt-options-heading">Not ready for a full box?</h2>
+            <div class="alt-cards">
+                <article class="alt-card"><h3>Try two fillets</h3><p>$75, about 3 lb, hand delivered in San Diego. Order a box within 30 days and get $15 off, so you paid the bulk rate on the trial too. One per household.</p><a class="button-secondary" href="https://buy.stripe.com/bJedRb5RM9xz2G3bqV7bW0b">Order the trial</a></article>
+            </div>
+        </section>
+
         <blockquote class="review-quote"><span class="stars">★★★★★</span><p>&ldquo;Seafood is my love language&hellip; looks better than anything you&rsquo;ll find at the grocery store. I&rsquo;m glad I ordered the 20 lb box.&rdquo;</p><cite>&mdash; Cam R., Google review</cite></blockquote>
 
         <section class="panel" id="shippingPanel" aria-labelledby="shipping-heading">
             <h2 id="shipping-heading">Shipping by UPS Ground</h2>
-            <p><strong>Shipping is $25 for the 10 lb box and $35 for the 20 lb box.</strong> Orders placed before 3 p.m. Pacific Monday through Wednesday are scheduled to ship that day. Orders after the cutoff, or placed Thursday through Sunday, go out on the next shipping day.</p>
+            <p><strong>Shipping is $25 for the 10 lb box and $35 for the 20 lb box.</strong> Orders placed before 2 p.m. Pacific Monday through Wednesday are scheduled to ship that day. Orders after the cutoff, or placed Thursday through Sunday, go out on the next shipping day.</p>
             <div class="notice"><strong>Current service area:</strong> major cities and towns throughout California as far north as Redding, plus Phoenix, Tucson, Flagstaff, Reno, Las Vegas, and surrounding areas. If your destination is beyond the named areas or you are unsure, <a href="mailto:hello@missgailsalmon.com?subject=Check%20shipping%20area&amp;body=My%20delivery%20ZIP%20code%20is%3A%20">email us your ZIP code before checkout</a>.</div>
             <div class="products" id="shippingProducts">
                 <article class="product"><h3>10 lb box, shipped</h3><div class="price">$255</div><p class="fine">Includes $25 shipping.</p><a class="button" href="https://buy.stripe.com/eVq3cxa82eRT3K71Ql7bW09">Pay for shipped 10 lb box</a></article>
@@ -113,8 +142,65 @@
         </section>
         <p class="fine">Questions? <a href="mailto:hello@missgailsalmon.com">Email hello@missgailsalmon.com</a>. Read our <a href="/privacy.html">Privacy Policy</a>.</p>
     </main>
+
+    <div id="exit-popup" class="exit-popup" role="dialog" aria-modal="true" aria-labelledby="exit-popup-title" aria-hidden="true">
+        <div class="exit-popup-card">
+            <button type="button" class="exit-popup-close" aria-label="Close">&times;</button>
+            <h2 id="exit-popup-title">Not ready for a full box?</h2>
+            <p>Try two fillets first. $75, about 3 lb, hand delivered in San Diego. Order a box within 30 days and get $15 off, so the trial ends up at the bulk rate too.</p>
+            <a class="button" href="https://buy.stripe.com/bJedRb5RM9xz2G3bqV7bW0b">Order the $75 trial</a>
+            <button type="button" class="exit-popup-dismiss">No thanks, I will keep looking</button>
+        </div>
+    </div>
     <footer>© 2026 F/V Miss Gail LLC. All rights reserved.</footer>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fde0c169d4b748a4b6b9fc37a8d2dd5e"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/js/stripe-attribution.js" defer></script>
+
+<script>
+(function () {
+    var popup = document.getElementById('exit-popup');
+    if (!popup) return;
+    var shown = false;
+    var start = Date.now();
+    function alreadySeen() {
+        try { return sessionStorage.getItem('missGailExitPopupSeen') === '1'; } catch (e) { return false; }
+    }
+    function markSeen() {
+        try { sessionStorage.setItem('missGailExitPopupSeen', '1'); } catch (e) {}
+    }
+    function openPopup() {
+        if (shown || alreadySeen()) return;
+        if (Date.now() - start < 8000) return;
+        shown = true;
+        markSeen();
+        popup.classList.add('is-open');
+        popup.setAttribute('aria-hidden', 'false');
+        if (window.dataLayer) dataLayer.push({ event: 'exit_popup_shown' });
+    }
+    function closePopup() {
+        popup.classList.remove('is-open');
+        popup.setAttribute('aria-hidden', 'true');
+    }
+    popup.querySelector('.exit-popup-close').addEventListener('click', closePopup);
+    popup.querySelector('.exit-popup-dismiss').addEventListener('click', closePopup);
+    popup.addEventListener('click', function (event) { if (event.target === popup) closePopup(); });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && popup.classList.contains('is-open')) closePopup();
+    });
+    // Desktop: cursor leaves through the top of the window, toward the tab bar.
+    document.addEventListener('mouseleave', function (event) {
+        if (event.clientY <= 0) openPopup();
+    });
+    // Mobile: fast scroll back to the top after scrolling down the page.
+    var lastY = window.scrollY, maxY = 0, lastT = Date.now();
+    window.addEventListener('scroll', function () {
+        var y = window.scrollY, now = Date.now();
+        if (y > maxY) maxY = y;
+        var dt = now - lastT;
+        if (maxY > 600 && y < lastY && dt > 0 && (lastY - y) / dt > 2.5 && y < 300) openPopup();
+        lastY = y; lastT = now;
+    }, { passive: true });
+})();
+</script>
 </body>
 </html>
