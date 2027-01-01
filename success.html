@@ -11,7 +11,7 @@
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Request received | Miss Gail Salmon Co.</title>
+    <title>Thank you | Miss Gail Salmon Co.</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -84,34 +84,7 @@
             margin: 2rem auto;
         }
 
-        .payment-options {
-            margin: 2rem 0;
-            padding: 1.5rem;
-            background: #f4eee5;
-            border-radius: 6px;
-        }
 
-        .payment-options h2 {
-            color: var(--ocean);
-            font-size: 1.35rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .payment-options p {
-            font-size: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .payment-options a {
-            display: block;
-            margin: 0.6rem 0;
-            padding: 0.85rem 1rem;
-            background: var(--salmon);
-            color: white;
-            text-decoration: none;
-            font-weight: 600;
-            border-radius: 4px;
-        }
     </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -126,23 +99,6 @@ s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
 (window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '3239376296258391');
 fbq('track', 'PageView');
-const leadParams = new URLSearchParams(window.location.search);
-if (leadParams.get('lead') === '1') {
-    const requestId = leadParams.get('rid');
-    const utmSource = (sessionStorage.getItem('missGail_utm_source') || '').toLowerCase();
-    const utmMedium = (sessionStorage.getItem('missGail_utm_medium') || '').toLowerCase();
-    const cameFromMetaPaidAd = utmSource === 'meta' && utmMedium === 'paid_social';
-    // Count only verified, tagged Meta-paid form requests. Require a stable ID so
-    // refreshing the success URL cannot manufacture a new event ID each time.
-    if (requestId && cameFromMetaPaidAd) {
-        const sentKey = 'missGailMetaLead:' + requestId;
-        if (!sessionStorage.getItem(sentKey)) {
-            fbq('track', 'Lead', {}, { eventID: requestId });
-            sessionStorage.setItem(sentKey, '1');
-        }
-    }
-    sessionStorage.removeItem('missGailWebsiteSubmissionId');
-}
 
 }
 </script>
@@ -153,24 +109,16 @@ src="https://www.facebook.com/tr?id=3239376296258391&amp;ev=PageView&amp;noscrip
 <!-- End Meta Pixel Code -->
     <div class="success-container">
         <div class="success-icon">🎣</div>
-        <h1 id="successHeading">Request received</h1>
+        <h1 id="successHeading">Thank you</h1>
         <div class="divider"></div>
-        <p id="successDetails">Thanks. We have your request and will follow up to confirm your order and arrange pickup or delivery. Payment details will come after we confirm the order.</p>
-        <div class="payment-options">
-            <h2>Already confirmed your box?</h2>
-            <p>Pay securely with the link for your box. We’ll send a separate invoice when shipping or a custom total needs to be added.</p>
-            <a href="https://buy.stripe.com/5kQdRbbc66lneoLamR7bW01" target="_blank" rel="noopener">Pay for a 10-lb box — $230</a>
-            <a href="https://buy.stripe.com/6oU8wR3JE4df2G38eJ7bW00" target="_blank" rel="noopener">Pay for a 20-lb box — $400</a>
-        </div>
-        <p style="font-size: 1rem; color: #777;">Questions? Email us at <a href="mailto:hello@missgailsalmon.com" style="color: var(--ocean);">hello@missgailsalmon.com</a></p>
+        <p id="successDetails">Thanks for your order. Anders will text you within 1 day to schedule local delivery or confirm shipping.</p>
+        <p style="font-size: 1rem; color: #777;">Questions? Email <a href="mailto:hello@missgailsalmon.com" style="color: var(--ocean);">hello@missgailsalmon.com</a> or call <a href="tel:+16198490622" style="color: var(--ocean);">619 849 0622</a></p>
         <a href="/" class="home-btn">Back to Website</a>
     </div>
     <script>
         if (new URLSearchParams(window.location.search).get('preview') === '1') {
             document.getElementById('successHeading').textContent = 'Preview completed';
-            document.getElementById('successDetails').textContent = 'This was only a browser preview. No request was submitted, saved, or emailed.';
-            const paymentOptions = document.querySelector('.payment-options');
-            if (paymentOptions) paymentOptions.hidden = true;
+            document.getElementById('successDetails').textContent = 'This was only a browser preview. No order was submitted.';
         }
     </script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fde0c169d4b748a4b6b9fc37a8d2dd5e"}'></script><!-- End Cloudflare Web Analytics -->
