@@ -45,8 +45,11 @@
     '6oU8wR3JE4df2G38eJ7bW00': { box_size: '20lb', fulfillment: 'local', price_usd: 400 },
     '8x2fZj0xs9xzgwT66B7bW05': { box_size: '10lb', fulfillment: 'local_delivery', price_usd: 230 },
     '4gMcN77ZU7pr80ndz37bW06': { box_size: '20lb', fulfillment: 'local_delivery', price_usd: 400 },
-    'dRmdRb3JE9xzcgD9iN7bW03': { box_size: '10lb', fulfillment: 'shipped', price_usd: 270 },
-    'bJe4gB7ZUeRT3K752x7bW04': { box_size: '20lb', fulfillment: 'shipped', price_usd: 440 }
+    'dRmbJ35RMbFH3K7cuZ7bW0e': { box_size: '10lb', fulfillment: 'shipped', price_usd: 260 },
+    '28E3cxa82eRTdkH3Yt7bW0f': { box_size: '20lb', fulfillment: 'shipped', price_usd: 440 },
+    '14AbJ37ZU2571BZ0Mh7bW07': { box_size: '10lb', fulfillment: 'local_deposit', price_usd: 50 },
+    'dRm9AVgwq39b1BZ1Ql7bW08': { box_size: '20lb', fulfillment: 'local_deposit', price_usd: 50 },
+    'bJedRb5RM9xz2G3bqV7bW0b': { box_size: 'trial', fulfillment: 'local_delivery', price_usd: 75 }
   };
 
   document.addEventListener('click', function (event) {
